@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank Account Management</title>
+</head>
+<body>
+
+  <script>
+    class BankAccount {
+
+      constructor(accountNo, holderName, balance) {
+        this.accountNo = accountNo;
+        this.holderName = holderName;
+        this.balance = balance;
+      }
+
+      deposit(amount) {
+        this.balance += amount;
+        document.write("Deposited: " + amount + "<br>");
+        document.write("New Balance: " + this.balance + "<br><br>");
+      }
+
+      withdraw(amount) {
+        if (amount <= this.balance) {
+          this.balance -= amount;
+          document.write("Withdrawn: " + amount + "<br>");
+          document.write("New Balance: " + this.balance + "<br><br>");
+        }
+        else {
+          document.write("Withdrawal not allowed. Insufficient balance.<br><br>");
+        }
+      }
+
+      displayBalance() {
+        document.write("Account Number: " + this.accountNo + "<br>");
+        document.write("Account Holder Name: " + this.holderName + "<br>");
+        document.write("Balance: " + this.balance + "<br><br>");
+      }
+
+      static bankInfo() {
+        document.write("Bank Name: BoB<br>");
+        document.write("Safe and Secure Bank <br><br>");
+      }
+    }
+    BankAccount.bankInfo();
+
+    let account1 = new BankAccount(123456, "Bipul Patel", 1000);
+    let account2 = new BankAccount(789012, "Ajat Shukla", 2000);
+
+    account1.displayBalance();
+    account2.displayBalance();
+    account1.deposit(500);
+    account1.withdraw(300);
+    account2.deposit(1000);
+    account2.withdraw(5000);
+    account1.displayBalance();
+    account2.displayBalance();
+
+  </script>
+
+</body>
+</html>
+```

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+  class student{
+    static count =3;
+
+    constructor(rollno,name,marks){
+      this.rollno = rollno;
+      this.name = name;
+      this.marks = marks;
+      student.count++;
+    }
+    displayresult(){
+      document.write("Roll No: "+this.rollno+"<br>");
+      document.write("Name: "+this.name+"<br>");
+      document.write("Marks: "+this.marks+"<br>");
+      if(this.marks>=33){
+        document.write("Result: Pass"+"<br>");
+      }
+      else{
+        document.write("Result: Fail"+"<br>");
+      }
+    }
+      static displaycount(){
+        document.write("Total Students: "+student.count+"<br>");
+      }
+  }
+  let student1 = new student(1,"Bipul Patel",90);
+  let student2 = new student(2,"Ajat Shukla",33);   
+  let student3 = new student(3,"Aman Patel",50);
+  student1.displayresult();
+  student2.displayresult();
+  student3.displayresult();
+  student.displaycount();
+  </script>
+</body>
+</html>
