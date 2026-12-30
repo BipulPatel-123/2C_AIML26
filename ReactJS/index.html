@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>React practicals</title></head>
+<body>
+<h1>React practicals</h1>
+<div id="root"></div>
+<script type="module">
+import React from "react";
+import { createRoot } from "react-dom/client";
+import Components from "./Components.jsx";
+import Props from "./Props.jsx";
+import Counter from "./Counter.jsx";
+import StudentForm from "./StudentForm.jsx";
+import StudentCRUD from "./StudentCRUD.jsx";
+createRoot(document.getElementById("root")).render(
+  React.createElement(React.Fragment, null, ...[Components, Props, Counter, StudentForm, StudentCRUD].map(Component => React.createElement(Component, { key: Component.name })))
+);
+</script>
+</body>
+</html>
