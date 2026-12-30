@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Student form validation</title></head>
+<body>
+<h1>Student form validation</h1>
+<form id="student" novalidate>
+  <label for="name">Name</label><input id="name" required>
+  <label for="email">Email</label><input id="email" type="email" required>
+  <button>Validate</button>
+</form>
+<p id="status" role="status"></p>
+<script>
+document.getElementById("student").addEventListener("submit", event => {
+  event.preventDefault();
+  const name = document.getElementById("name");
+  const email = document.getElementById("email");
+  const status = document.getElementById("status");
+  if (name.value.trim().length < 2) {
+    status.textContent = "Enter a name with at least two characters.";
+    name.focus();
+  } else if (!email.validity.valid) {
+    status.textContent = "Enter a valid email address.";
+    email.focus();
+  } else {
+    status.textContent = "Form is valid. No data was sent.";
+  }
+});
+</script>
+</body>
+</html>
